@@ -1,0 +1,166 @@
+/* Variáveis de Cores Neon */
+:root {
+  --bg-color: #0a0a0c;
+  --card-bg: #141418;
+  --neon-pink: #ff007f;
+  --neon-green: #39ff14;
+  --text-main: #f0f0f5;
+  --text-muted: #a0a0ab;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+/* Cabeçalho */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.logo {
+  font-size: 2.8rem;
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+  margin-bottom: 8px;
+}
+
+.tagline {
+  color: var(--neon-green);
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px var(--neon-green);
+  letter-spacing: 1px;
+}
+
+/* Post Container */
+.container {
+  width: 100%;
+  max-width: 680px;
+}
+
+.post-card {
+  background-color: var(--card-bg);
+  border: 2px solid var(--neon-pink);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.25);
+  animation: fadeInUp 0.8s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--neon-green);
+  box-shadow: 0 0 30px rgba(57, 255, 20, 0.35);
+}
+
+.post-title {
+  color: var(--neon-green);
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px var(--neon-green);
+}
+
+.post-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  border-bottom: 1px solid #222;
+  padding-bottom: 10px;
+}
+
+.post-content p {
+  margin-bottom: 15px;
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+/* Área do Like */
+.like-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+}
+
+.like-btn {
+  background: transparent;
+  border: 2px solid var(--neon-pink);
+  color: var(--neon-pink);
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.like-btn:hover {
+  background-color: var(--neon-pink);
+  color: #000;
+  box-shadow: 0 0 20px var(--neon-pink);
+}
+
+.like-btn:active {
+  transform: scale(0.92);
+}
+
+.like-count {
+  font-size: 1.1rem;
+  color: var(--neon-green);
+  font-weight: bold;
+  text-shadow: 0 0 6px var(--neon-green);
+}
+
+/* Animações Keyframes */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.pulse-animation {
+  animation: pulse 0.3s ease-in-out;
+}
